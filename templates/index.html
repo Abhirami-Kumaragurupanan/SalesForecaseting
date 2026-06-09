@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Retail Optimization & Resource Planning Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        .metric-card { border-radius: 12px; border: none; transition: transform 0.2s; }
+        .metric-card:hover { transform: translateY(-3px); }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container py-5">
+
+<!--    <div class="p-4 mb-4 bg-dark text-white rounded shadow-sm d-flex justify-content-between align-items-center">-->
+<!--        <div>-->
+<!--            <h1 class="h3 fw-bold mb-1">Retail Intelligence & Optimization Framework</h1>-->
+<!--            <p class="mb-0 text-muted small text-uppercase tracking-wider">Multi-Target Machine Learning Output (Sales & Order Volume)</p>-->
+<!--        </div>-->
+<!--        <i class="bi bi-shield-check text-success fs-1"></i>-->
+<!--    </div>-->
+
+    <div class="p-4 mb-4 bg-primary text-white rounded shadow-sm d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Retail Intelligence & Optimization Framework</h1>
+            <p class="mb-0 text-white-50 small text-uppercase tracking-wider">Multi-Target Machine Learning Output (Sales & Order Volume)</p>
+        </div>
+        <i class="bi bi-shield-check text-white fs-1"></i>
+    </div>
+
+    <div class="card metric-card shadow-sm p-4 mb-4 bg-white">
+        <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-sliders"></i> Operational Input Vector Configuration</h6>
+        <form method="POST" action="/">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted">Store Archetype</label>
+                    <select name="Store_Type" class="form-select">
+                        <option value="1" {% if form.Store_Type == '1' %}selected{% endif %}>S1 (Standard Store)</option>
+                        <option value="2" {% if form.Store_Type == '2' %}selected{% endif %}>S2 (Express Variant)</option>
+                        <option value="3" {% if form.Store_Type == '3' %}selected{% endif %}>S3 (Mall Kiosk)</option>
+                        <option value="4" {% if form.Store_Type == '4' %}selected{% endif %}>S4 (Supercenter)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted">Location Density</label>
+                    <select name="Location_Type" class="form-select">
+                        <option value="1" {% if form.Location_Type == '1' %}selected{% endif %}>L1 (High Density Urban)</option>
+                        <option value="2" {% if form.Location_Type == '2' %}selected{% endif %}>L2 (Suburban Hub)</option>
+                        <option value="3" {% if form.Location_Type == '3' %}selected{% endif %}>L3 (Rural Corridor)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted">Target Regional Boundary</label>
+                    <select name="Region_Code" class="form-select">
+                        <option value="1" {% if form.Region_Code == '1' %}selected{% endif %}>Region R1</option>
+                        <option value="2" {% if form.Region_Code == '2' %}selected{% endif %}>Region R2</option>
+                        <option value="3" {% if form.Region_Code == '3' %}selected{% endif %}>Region R3</option>
+                        <option value="4" {% if form.Region_Code == '4' %}selected{% endif %}>Region R4</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted">Active Markdown Event</label>
+                    <select name="Discount" class="form-select">
+                        <option value="0" {% if form.Discount == '0' %}selected{% endif %}>No Promotional Campaigns</option>
+                        <option value="1" {% if form.Discount == '1' %}selected{% endif %}>Active Markdown Events</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted">Temporal Event Matrix</label>
+                    <select name="Holiday" class="form-select">
+                        <option value="0" {% if form.Holiday == '0' %}selected{% endif %}>Standard Operating Window</option>
+                        <option value="1" {% if form.Holiday == '1' %}selected{% endif %}>National/Statutory Holiday</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted">Calendar Month</label>
+                    <select name="Month" class="form-select">
+                        <option value="1" {% if form.Month == '1' %}selected{% endif %}>January</option>
+                        <option value="2" {% if form.Month == '2' %}selected{% endif %}>February</option>
+                        <option value="3" {% if form.Month == '3' %}selected{% endif %}>March</option>
+                        <option value="4" {% if form.Month == '4' %}selected{% endif %}>April</option>
+                        <option value="5" {% if form.Month == '5' %}selected{% endif %}>May</option>
+                        <option value="6" {% if form.Month == '6' %}selected{% endif %}>June</option>
+                        <option value="7" {% if form.Month == '7' %}selected{% endif %}>July</option>
+                        <option value="8" {% if form.Month == '8' %}selected{% endif %}>August</option>
+                        <option value="9" {% if form.Month == '9' %}selected{% endif %}>September</option>
+                        <option value="10" {% if form.Month == '10' %}selected{% endif %}>October</option>
+                        <option value="11" {% if form.Month == '11' %}selected{% endif %}>November</option>
+                        <option value="12" {% if form.Month == '12' %}selected{% endif %}>December</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-muted">Day of the Week</label>
+                    <select name="DayOfWeek" class="form-select">
+                        <option value="1" {% if form.DayOfWeek == '1' %}selected{% endif %}>Monday</option>
+                        <option value="2" {% if form.DayOfWeek == '2' %}selected{% endif %}>Tuesday</option>
+                        <option value="3" {% if form.DayOfWeek == '3' %}selected{% endif %}>Wednesday</option>
+                        <option value="4" {% if form.DayOfWeek == '4' %}selected{% endif %}>Thursday</option>
+                        <option value="5" {% if form.DayOfWeek == '5' %}selected{% endif %}>Friday</option>
+                        <option value="6" {% if form.DayOfWeek == '6' %}selected{% endif %}>Saturday</option>
+                        <option value="7" {% if form.DayOfWeek == '7' %}selected{% endif %}>Sunday</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold"><i class="bi bi-lightning-charge"></i> Synthesize Pipeline</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    {% if insights %}
+    <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-cpu-fill"></i> Machine Learning Dual Engine Yield Outputs</h6>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card metric-card shadow-sm border-start border-primary border-5 p-3 bg-white">
+                <span class="text-muted small fw-bold text-uppercase">Predicted Revenue Output</span>
+                <h2 class="text-primary fw-bold my-1">${{ "{:,.2f}".format(insights.sales) }}</h2>
+                <p class="text-muted small mb-0">Total gross transaction performance scale.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card metric-card shadow-sm border-start border-success border-5 p-3 bg-white">
+                <span class="text-muted small fw-bold text-uppercase">Predicted Order Volume</span>
+                <h2 class="text-success fw-bold my-1">{{ insights.orders }} Orders</h2>
+                <p class="text-muted small mb-0">Total volume baseline derived from historical data.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card metric-card shadow-sm border-start border-warning border-5 p-3 bg-white">
+                <span class="text-muted small fw-bold text-uppercase">Average Order Value (AOV)</span>
+                <h2 class="text-warning fw-bold my-1">${{ "{:,.2f}".format(insights.aov) }}</h2>
+                <p class="text-muted small mb-0">Calculated basket metric density ratio.</p>
+            </div>
+        </div>
+    </div>
+
+    <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-diagram-3-fill"></i> Downstream Strategic Optimization Deployments</h6>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card metric-card shadow-sm p-3 bg-white h-100">
+                <h6 class="fw-bold text-dark"><i class="bi bi-box-seam text-primary"></i> 1. Inventory Management</h6>
+                <p class="text-muted small">Protects against stockouts and limits markdown write-offs on overstocked goods by calculating target demand limits.</p>
+                <div class="p-2 mb-2 bg-light rounded small fw-bold text-primary">Strategy: {{ insights.inventory_depth }}</div>
+                <div class="p-2 bg-primary text-white text-center rounded fw-bold small">Target Stock Capacity: {{ insights.safety_stock }} Units</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card metric-card shadow-sm p-3 bg-white h-100">
+                <h6 class="fw-bold text-dark"><i class="bi bi-currency-dollar text-success"></i> 2. Financial Planning</h6>
+                <p class="text-muted small">Projects predictable liquid assets and operational cost overheads to optimize structural branch budgeting structures.</p>
+                <div class="p-2 mb-2 bg-light rounded small fw-bold text-success">Action: {{ insights.capital_allocation }}</div>
+                <div class="p-2 bg-success text-white text-center rounded fw-bold small">Net Run-Rate Forecast: ${{ "{:,.2f}".format(insights.projected_revenue) }}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card metric-card shadow-sm p-3 bg-white h-100">
+                <h6 class="fw-bold text-dark"><i class="bi bi-megaphone text-warning"></i> 3. Marketing & Promotions</h6>
+                <p class="text-muted small">Identifies promotional transaction efficiency and handles branch customer traffic constraints safely.</p>
+                <div class="p-2 mb-2 bg-light rounded small fw-bold text-warning">Efficacy: {{ insights.promo_efficiency }}</div>
+                <div class="p-2 bg-warning text-dark text-center rounded fw-bold small">Footfall Pressure: {{ insights.traffic_flow }}</div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
